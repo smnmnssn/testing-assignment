@@ -1,27 +1,42 @@
 // App.integration.test.tsx
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, it, expect } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
 import App from "./App";
 
 describe("App integration", () => {
-  it("allows adding and deleting todos", async () => {
+  // Ensure persisted todos from previous runs don't affect this test
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
+  it("allows adding todos and deleting the specific matching row", async () => {
     const user = userEvent.setup();
     render(<App />);
 
-    // add a todo
     const input = screen.getByLabelText("Todo");
+    await user.type(input, "Alpha");
+    await user.click(screen.getByRole("button", { name: /add/i }));
+
+    await user.clear(input);
     await user.type(input, "Integration Test Todo");
     await user.click(screen.getByRole("button", { name: /add/i }));
 
-    // todo should appear in the list
+    const itemsAfterAdd = screen.getAllByRole("listitem");
+    expect(itemsAfterAdd).toHaveLength(2);
+    expect(screen.getByText("Alpha")).toBeInTheDocument();
     expect(screen.getByText("Integration Test Todo")).toBeInTheDocument();
 
-    // delete the todo
-    const deleteButton = screen.getByRole("button", { name: /delete/i });
+    const targetItem = screen.getByText("Integration Test Todo").closest("li")!;
+    const deleteButton = within(targetItem).getByRole("button", {
+      name: /delete/i,
+    });
     await user.click(deleteButton);
 
-    // todo should disappear
     expect(screen.queryByText("Integration Test Todo")).not.toBeInTheDocument();
+    expect(screen.getByText("Alpha")).toBeInTheDocument();
+
+    const itemsAfterDelete = screen.getAllByRole("listitem");
+    expect(itemsAfterDelete).toHaveLength(1);
   });
 });
