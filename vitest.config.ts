@@ -5,6 +5,11 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     setupFiles: ['vitest.setup.ts'], // no leading slash, no comma prefix
-    globals: true,                   // keeps `expect` global for jest-dom
+    globals: true,   
+    coverage: {
+      provider: "v8",
+      reporter: ["text", "html"], // "text" = i terminal, "html" = rapport i /coverage
+      reportsDirectory: "./coverage"
+    }                // keeps `expect` global for jest-dom
   },
 });

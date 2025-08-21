@@ -1,69 +1,57 @@
-# React + TypeScript + Vite
+# Todo App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Description
+This is a simple Todo application built with **React**, **TypeScript**, and **Vite**.  
+The app allows the user to create, list, and delete todos. Todos are saved in **localStorage**, so they persist even after reloading the page.  
+The application is tested using **Vitest** and **React Testing Library** with both unit and integration tests.
 
-Currently, two official plugins are available:
+## Features
+- Add new todos
+- List todos
+- Delete todos
+- Persistence via localStorage
+- Date and time displayed in the header
+- Basic styling with CSS
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Installation & Setup
+1. Clone the repository:
+   git clone <repo-url>
+   cd <project-folder>
 
-## Expanding the ESLint configuration
+2. Install dependencies:
+   npm install
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+3. Run the development server:
+   npm run dev
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+4. Build for production:
+   npm run build
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+5. Preview the production build locally:
+   npm run preview
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Testing
+The project uses **Vitest** and **React Testing Library**.
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+- Run all tests:
+  npm run test
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- Run tests with coverage:
+  npm run coverage
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+The coverage report is generated in the `/coverage` folder and can be opened via `index.html`.
+
+## Project Structure
+- `App.tsx` – Main component handling state, localStorage, and date/time
+- `TodoForm.tsx` – Form for creating new todos
+- `TodoList.tsx` – Component to display todos and delete buttons
+- `App.css` – Basic styling
+- Tests located in `*.test.tsx` files for each component + integration tests
+
+## Requirements Fulfilled
+- ✅ Functional web application with at least two components (`TodoForm`, `TodoList`)  
+- ✅ Unit tests for components  
+- ✅ Integration tests (props and component interaction)  
+- ✅ Code coverage >80%   
+- ✅ Git & GitHub used for version control  
+- ✅ README.md included with setup instructions  
