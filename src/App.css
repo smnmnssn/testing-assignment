@@ -1,0 +1,106 @@
+/* App.css */
+
+/* ==== Reset / base ==== */
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #f9fafb;
+  color: #333;
+}
+
+/* ==== Container ==== */
+div {
+  max-width: 500px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* ==== Title ==== */
+h1 {
+  text-align: center;
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  color: #2563eb;
+}
+
+/* ==== Form ==== */
+form {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+input[aria-label="Todo"] {
+  flex: 1;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+/* Add button */
+form button {
+  padding: 0.6rem 1rem;
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s ease-in-out;
+}
+
+form button:hover {
+  background: #1d4ed8;
+}
+
+/* ==== List ==== */
+/* Works for both role-based and aria-label based lists */
+ul[role="list"],
+ul[aria-label="Todos"] {
+  list-style: none; /* remove default dots */
+  padding: 0;
+  margin: 0;
+}
+
+ul[role="list"] li,
+ul[aria-label="Todos"] li,
+li[role="listitem"] {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6rem 0.8rem;
+  margin-bottom: 0.5rem;
+  background: #f3f4f6;
+  border-radius: 8px;
+}
+
+/* ==== Delete button ==== */
+ul[role="list"] li button,
+ul[aria-label="Todos"] li button,
+li[role="listitem"] button {
+  background: #dc2626;
+  color: #fff;
+  padding: 0.4rem 0.8rem;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.2s ease-in-out;
+}
+
+ul[role="list"] li button:hover,
+ul[aria-label="Todos"] li button:hover,
+li[role="listitem"] button:hover {
+  background: #b91c1c;
+}
+
+ul[role="list"] li button:focus-visible,
+ul[aria-label="Todos"] li button:focus-visible,
+li[role="listitem"] button:focus-visible {
+  outline: 3px solid rgba(220, 38, 38, 0.35);
+  outline-offset: 2px;
+}
