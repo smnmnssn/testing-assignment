@@ -1,22 +1,32 @@
-import { useState } from "react";
+// TodoForm.tsx
+import { useState } from 'react';
 
-interface TodoFormProps {
-  onAdd: (text: string) => void;
-}
+export default function TodoForm({ onAdd }: { onAdd: (t: string) => void }) {
+  const [text, setText] = useState('');
 
-export default function TodoForm({ onAdd }: TodoFormProps) {
-  const [text, setText] = useState("");
+  function addTodo() {
+    const t = text.trim();
+    if (!t) return;
+    onAdd(t);
+    setText('');
+  }
+
+  function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    addTodo();
+  }
 
   return (
-    <form>
-      {/*Controlled input field bound to state */}
+    <form onSubmit={handleSubmit}>
       <input
-        aria-label="Todo" // Label for testing
-        value={text} // Value comes from state
-        onChange={e => setText(e.target.value)} // Updates state when typing
+        aria-label="Todo"
+        value={text}
+        onChange={(e) => setText(e.target.value)}
       />
-      {/* Submit button */}
-      <button type="submit">Add</button>
+      {/* IMPORTANT: avoid native submit path in tests */}
+      <button type="button" onClick={addTodo}>
+        Add
+      </button>
     </form>
   );
 }
