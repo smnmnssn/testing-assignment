@@ -9,7 +9,8 @@ export default defineConfig({
     coverage: {
       provider: "v8",
       reporter: ["text", "html"], // "text" = i terminal, "html" = rapport i /coverage
-      reportsDirectory: "./coverage"
+      reportsDirectory: "./coverage",
+      exclude: ["src/main.tsx"]
     }                // keeps `expect` global for jest-dom
   },
 });
