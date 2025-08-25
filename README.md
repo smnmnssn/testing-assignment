@@ -2,14 +2,13 @@
 
 ## Description
 This is a simple Todo application built with **React**, **TypeScript**, and **Vite**.  
-The app allows the user to create, list, and delete todos. Todos are saved in **localStorage**, so they persist even after reloading the page.  
+The app allows the user to create, list, and delete todos.  
 The application is tested using **Vitest** and **React Testing Library** with both unit and integration tests.
 
 ## Features
 - Add new todos
 - List todos
 - Delete todos
-- Persistence via localStorage
 - Date and time displayed in the header
 - Basic styling with CSS
 
