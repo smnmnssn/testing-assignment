@@ -3,6 +3,11 @@ import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it } from "vitest";
 import App from "./App";
+import { vi } from "vitest";
+
+vi.mock("./services/todoService", () => ({
+  fetchTodos: vi.fn().mockResolvedValue([]), // start empty
+}));
 
 describe("App integration", () => {
   // Ensure persisted todos from previous runs don't affect this test
